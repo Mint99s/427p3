@@ -179,8 +179,8 @@ class Level:
             
         # 更新玩家
         if self.player:
-            # 处理输入
-            if keys:
+            # 处理输入（即使 keys 为 None 也调用，让 handle_input 自己处理）
+            if keys is not None:
                 self.player.handle_input(keys)
             self.player.update(self)
             

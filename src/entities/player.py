@@ -85,10 +85,22 @@ class Player:
         
         for block in blocks:
             if self.rect.colliderect(block.rect):
-                if self.vel_x > 0:  # 向右移动，撞到左侧
-                    self.rect.right = block.rect.left
-                elif self.vel_x < 0:  # 向左移动，撞到右侧
-                    self.rect.left = block.rect.right
+                # 计算重叠量来区分水平碰撞和垂直碰撞
+                overlap_left = self.rect.right - block.rect.left
+                overlap_right = block.rect.right - self.rect.left
+                overlap_top = self.rect.bottom - block.rect.top
+                overlap_bottom = block.rect.bottom - self.rect.top
+                
+                # 找到最小的重叠量
+                min_overlap_x = min(overlap_left, overlap_right)
+                min_overlap_y = min(overlap_top, overlap_bottom)
+                
+                # 如果水平重叠小于垂直重叠，说明是水平碰撞
+                if min_overlap_x < min_overlap_y:
+                    if self.vel_x > 0:  # 向右移动，撞到左侧
+                        self.rect.right = block.rect.left
+                    elif self.vel_x < 0:  # 向左移动，撞到右侧
+                        self.rect.left = block.rect.right
                     
     def check_vertical_collision(self, level):
         """检查垂直方向碰撞"""
