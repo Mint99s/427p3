@@ -99,11 +99,18 @@ class Player:
         
         for block in blocks:
             if self.rect.colliderect(block.rect):
-                if self.vel_y > 0:  # 向下移动，撞到顶部
+                # 计算重叠量
+                overlap_top = self.rect.bottom - block.rect.top
+                overlap_bottom = block.rect.bottom - self.rect.top
+                
+                # 判断碰撞方向
+                if self.vel_y >= 0 and overlap_top < overlap_bottom:
+                    # 向下移动或静止，撞到顶部
                     self.rect.bottom = block.rect.top
                     self.vel_y = 0
                     self.on_ground = True
-                elif self.vel_y < 0:  # 向上移动，撞到底部（顶砖块）
+                elif self.vel_y < 0 and overlap_bottom < overlap_top:
+                    # 向上移动，撞到底部（顶砖块）
                     self.rect.top = block.rect.bottom
                     self.vel_y = 0
                     self.hit_block(block)

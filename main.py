@@ -103,8 +103,11 @@ class Game:
     def update(self):
         """更新游戏状态"""
         if self.game_state == PLAYING and self.level:
+            # 获取键盘状态
+            keys = pygame.key.get_pressed()
+            
             # 更新关卡
-            self.level.update()
+            self.level.update(keys)
             
             # 检查游戏结束
             if self.level.game_over:

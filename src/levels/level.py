@@ -152,25 +152,36 @@ class Level:
         """获取附近的砖块用于碰撞检测"""
         nearby_blocks = []
         
+        # 扩展检测范围
+        margin = TILE_SIZE * 2
+        check_rect = pygame.Rect(
+            rect.x - margin,
+            rect.y - margin,
+            rect.width + margin * 2,
+            rect.height + margin * 2
+        )
+        
         # 只检查可见的砖块
         for block in self.blocks:
             if not block.visible:
                 continue
                 
-            # 简单的距离检查
-            if abs(block.rect.centerx - rect.centerx) < TILE_SIZE * 3 and \
-               abs(block.rect.centery - rect.centery) < TILE_SIZE * 3:
+            # 检查是否在检测范围内
+            if check_rect.colliderect(block.rect):
                 nearby_blocks.append(block)
                 
         return nearby_blocks
         
-    def update(self):
+    def update(self, keys=None):
         """更新关卡状态"""
         if self.completed or self.game_over:
             return
             
         # 更新玩家
         if self.player:
+            # 处理输入
+            if keys:
+                self.player.handle_input(keys)
             self.player.update(self)
             
             # 检查玩家是否死亡
